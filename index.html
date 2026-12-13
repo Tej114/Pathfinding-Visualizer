@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pathfinding Visualizer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Header -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">
+               <img src="c_icon.png" alt="Pathfinding Visualizer Logo">
+            </div>
+            <div>
+                <h1>Pathfinding<span>Visualizer</span></h1>
+                <p>Explore algorithms. Watch paths come alive.</p>
+            </div>
+        </div>
+
+        <div class="live-status">
+            <span class="status-dot"></span>
+            <span>Interactive</span>
+        </div>
+
+    </header>
+
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+
+        <!-- Left / Main Area -->
+        <section class="visualizer">
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+
+                <div class="tool-group">
+
+                    <span class="group-label">EDIT MODE</span>
+
+                    <div class="tool-buttons">
+
+                        <button id="wallBtn" class="tool-btn active">
+                            <span class="tool-icon wall-icon"></span>
+                            Wall
+                        </button>
+
+                        <button id="startBtn" class="tool-btn">
+                            <span class="tool-icon start-icon"></span>
+                            Start
+                        </button>
+
+                        <button id="endBtn" class="tool-btn">
+                            <span class="tool-icon end-icon"></span>
+                            End
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tool-group">
+
+                    <span class="group-label">GRID</span>
+
+                    <div class="tool-buttons">
+
+                        <button id="clearBtn" class="secondary-btn">
+                            ↺ Clear
+                        </button>
+
+                        <button id="resetBtn" class="secondary-btn">
+                            ⟳ Reset
+                        </button>
+
+                        <button id="randomMazeBtn" class="secondary-btn maze-btn">
+                            🌀 Random Maze
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Algorithm Selection -->
+            <div class="algorithm-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CHOOSE ALGORITHM</span>
+                        <h2>Find the shortest path</h2>
+                    </div>
+
+                    <div class="keyboard-hint">
+                        <span>Click an algorithm to visualize</span>
+                    </div>
+                </div>
+
+
+                <div class="algorithm-grid">
+
+                    <button id="visualizeBtn" class="algorithm-btn bfs-btn">
+                        <div class="algorithm-top">
+                            <span class="algorithm-symbol">BFS</span>
+                            <span class="algorithm-arrow">→</span>
+                        </div>
+
+                        <div class="algorithm-name">
+                            Breadth-First Search
+                        </div>
+
+                        <div class="algorithm-description">
+                            Explores evenly in all directions
+                        </div>
+                    </button>
+
+
+                    <button id="visualizeDfsBtn" class="algorithm-btn dfs-btn">
+                        <div class="algorithm-top">
+                            <span class="algorithm-symbol">DFS</span>
+                            <span class="algorithm-arrow">→</span>
+                        </div>
+
+                        <div class="algorithm-name">
+                            Depth-First Search
+                        </div>
+
+                        <div class="algorithm-description">
+                            Dives deep before backtracking
+                        </div>
+                    </button>
+
+
+                    <button id="visualizeGreedyBtn" class="algorithm-btn greedy-btn">
+                        <div class="algorithm-top">
+                            <span class="algorithm-symbol">GBFS</span>
+                            <span class="algorithm-arrow">→</span>
+                        </div>
+
+                        <div class="algorithm-name">
+                            Greedy Best-First
+                        </div>
+
+                        <div class="algorithm-description">
+                            Moves toward the target
+                        </div>
+                    </button>
+
+
+                    <button id="visualizeDijkstraBtn" class="algorithm-btn dijkstra-btn">
+                        <div class="algorithm-top">
+                            <span class="algorithm-symbol">DJK</span>
+                            <span class="algorithm-arrow">→</span>
+                        </div>
+
+                        <div class="algorithm-name">
+                            Dijkstra's Algorithm
+                        </div>
+
+                        <div class="algorithm-description">
+                            Guarantees the shortest path
+                        </div>
+                    </button>
+
+
+                    <button id="visualizeAstarBtn" class="algorithm-btn astar-btn">
+                        <div class="algorithm-top">
+                            <span class="algorithm-symbol">A*</span>
+                            <span class="algorithm-arrow">→</span>
+                        </div>
+
+                        <div class="algorithm-name">
+                            A* Search
+                        </div>
+
+                        <div class="algorithm-description">
+                            Smart search using a heuristic
+                        </div>
+                    </button>
+
+                    <button id="visualizeBiAstarBtn" class="algorithm-btn biastar-btn">
+                        <div class="algorithm-top">
+                            <span class="algorithm-symbol">Bi-A*</span>
+                            <span class="algorithm-arrow">→</span>
+                        </div>
+                        <div class="algorithm-name">Bidirectional A*</div>
+                        <div class="algorithm-description">Searches from both ends</div>
+                    </button>
+
+                </div>
+
+                <div class="compare-controls">
+                    <button id="compareAlgorithmsBtn" class="compare-btn">Compare Algorithms</button>
+                </div>
+
+                <div id="comparisonResults" class="comparison-results" hidden>
+                    <div class="comparison-header">
+                        <h3>Algorithm Comparison</h3>
+                        <button id="closeComparisonBtn" class="close-compare" aria-label="Close comparison">×</button>
+                    </div>
+                    <div class="comparison-table-wrapper">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Time (ms)</th>
+                                    <th>Visited Nodes</th>
+                                    <th>Path Length</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Grid Area -->
+            <div class="grid-card">
+
+                <div class="grid-header">
+
+                    <div class="grid-title">
+                        <span class="grid-live-dot"></span>
+                        <span>PATHFINDING GRID</span>
+                    </div>
+
+                    <div id="modeStatus" class="mode-pill">
+                        <span class="mode-indicator"></span>
+                        Mode: Wall
+                    </div>
+
+                </div>
+
+
+                <div class="grid-wrapper">
+
+                    <div id="grid"></div>
+
+                    <div id="grid-overlay" class="grid-overlay">
+                        <div class="overlay-content">
+                            <div class="loader"></div>
+                            <span>Visualizing...</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Legend -->
+                <div class="legend">
+
+                    <div class="legend-item">
+                        <span class="legend-node start-legend"></span>
+                        Start
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-node end-legend"></span>
+                        End
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-node wall-legend"></span>
+                        Wall
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-node visited-legend"></span>
+                        Visited
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-node path-legend"></span>
+                        Path
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Right Information Panel -->
+        <aside class="sidebar">
+
+            <!-- Current Algorithm -->
+            <div class="side-card algorithm-card">
+
+                <div class="card-label">
+                    CURRENT ALGORITHM
+                </div>
+
+                <div class="current-algorithm">
+                    <div id="algorithmIcon" class="current-icon">—</div>
+
+                    <div>
+                        <div id="algorithm" class="current-name">
+                            Algorithm: -
+                        </div>
+
+                        <div id="algorithmHint" class="current-hint">
+                            Select an algorithm to begin
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="side-card">
+
+                <div class="card-header">
+                    <span class="card-label">LIVE STATISTICS</span>
+                    <span class="live-badge">LIVE</span>
+                </div>
+
+
+                <div class="stat-list">
+
+                    <div class="stat">
+                        <div class="stat-icon visited-stat">◉</div>
+
+                        <div class="stat-content">
+                            <span>Visited Nodes</span>
+                            <strong id="visitedCount">-</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat">
+                        <div class="stat-icon path-stat">⌁</div>
+
+                        <div class="stat-content">
+                            <span>Path Length</span>
+                            <strong id="pathLength">-</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat">
+                        <div class="stat-icon mode-stat">◇</div>
+
+                        <div class="stat-content">
+                            <span>Current Mode</span>
+                            <strong id="modeValue">Wall</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Result -->
+            <div id="resultCard" class="side-card result-card">
+
+                <div class="card-label">
+                    STATUS
+                </div>
+
+                <div id="result" class="result">
+                    <div class="result-icon">○</div>
+
+                    <div>
+                        <strong>Ready to visualize</strong>
+                        <span>Place your start and end nodes.</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Quick Info -->
+            <div class="side-card tips-card">
+
+                <div class="card-label">
+                    QUICK TIPS
+                </div>
+
+                <div class="tip">
+                    <span>01</span>
+                    Select <strong>Start</strong> and place your starting node.
+                </div>
+
+                <div class="tip">
+                    <span>02</span>
+                    Select <strong>End</strong> and place your destination.
+                </div>
+
+                <div class="tip">
+                    <span>03</span>
+                    Draw walls and choose an algorithm.
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <!-- Footer -->
+    <!-- <footer>
+        <span>PATHFINDING VISUALIZER</span>
+        <span class="footer-dot">•</span>
+        <span>Built with HTML · CSS · JavaScript</span>
+    </footer> -->
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
